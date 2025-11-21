@@ -1,0 +1,73 @@
+2025-10-14 06:28:09,973 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 51894): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:28:16,581 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 33136): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:29:00,700 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 57346): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:29:10,902 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 41560): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 07:06:31,851 [ERROR] [start:263] Failed to start server: Port 9091 is already in use. Error: [Errno 98] error while attempting to bind on address ('0.0.0.0', 9091): address already in use
+2025-10-14 07:06:31,852 [ERROR] [main:738] Server startup failed: Port 9091 is already in use. Please stop the other application or change the port number.
+2025-10-14 07:45:45,814 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:46,804 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:48,808 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:49,308 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:49,809 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:50,310 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:50,812 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 08:13:43,739 [ERROR] [start:263] Failed to start server: Port 9091 is already in use. Error: [Errno 98] error while attempting to bind on address ('0.0.0.0', 9091): address already in use
+2025-10-14 08:13:43,739 [ERROR] [main:738] Server startup failed: Port 9091 is already in use. Please stop the other application or change the port number.

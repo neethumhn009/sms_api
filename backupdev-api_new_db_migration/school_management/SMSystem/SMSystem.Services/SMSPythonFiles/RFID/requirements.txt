@@ -1,0 +1,23 @@
+# RFID Attendance System Requirements
+# Python 3.7+ required
+
+# Database connectivity
+pyodbc>=5.1.0
+
+# Note: Standard library modules used (no additional packages needed):
+# - asyncio (Python 3.7+)
+# - logging (built-in)
+# - datetime (built-in)
+# - typing (Python 3.5+)
+# - enum (Python 3.4+)
+# - time (built-in)
+# - queue (built-in)
+# - threading (built-in)
+# - socket (built-in)
+# - subprocess (built-in)
+# - sys (built-in)
+
+# Additional system requirements:
+# - ODBC Driver 17 for SQL Server (Windows)
+#   Download: https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server
+# - SQL Server (local or remote instance)

@@ -1,0 +1,191 @@
+2025-10-14 06:25:04,035 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 06:25:04,163 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 06:25:04,163 [INFO] [main:726] Starting RFID Attendance Socket Service...
+2025-10-14 06:25:04,164 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 06:25:04,164 [INFO] [process_queue:466] Queue processor started
+2025-10-14 06:28:09,971 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 51894)
+2025-10-14 06:28:09,973 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 51894): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:28:09,974 [INFO] [handle_client:341] Connection closed for client ('166.0.244.78', 51894)
+2025-10-14 06:28:16,580 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 33136)
+2025-10-14 06:28:16,581 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 33136): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:28:16,582 [INFO] [handle_client:341] Connection closed for client ('166.0.244.78', 33136)
+2025-10-14 06:29:00,699 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 57346)
+2025-10-14 06:29:00,700 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 57346): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:29:00,700 [INFO] [handle_client:341] Connection closed for client ('166.0.244.78', 57346)
+2025-10-14 06:29:10,901 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 41560)
+2025-10-14 06:29:10,902 [ERROR] [handle_client:334] Unexpected error with client ('166.0.244.78', 41560): type object 'datetime.datetime' has no attribute 'datetime'
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 318, in handle_client
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+AttributeError: type object 'datetime.datetime' has no attribute 'datetime'
+2025-10-14 06:29:10,902 [INFO] [handle_client:341] Connection closed for client ('166.0.244.78', 41560)
+2025-10-14 06:29:23,131 [INFO] [main:730] Server shutting down...
+2025-10-14 06:38:05,130 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 06:38:05,197 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 06:38:05,198 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 06:38:05,199 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 06:38:05,200 [INFO] [process_queue:466] Queue processor started
+2025-10-14 06:38:15,196 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 58320)
+2025-10-14 06:38:15,197 [INFO] [handle_client:320] [RECEIVED] b&&z144,862771075346091,000,53,99512F,241223082237,A,10.039096,76.378766,6,3.9,0,340,40,3422,405|862|003D|0011EB31,26,00BF,00,00,04B1|019F|0000|0000,1,B3\r\n
+2025-10-14 06:38:31,592 [INFO] [_read_client_data:355] Client ('166.0.244.78', 58320) disconnected
+2025-10-14 06:38:31,593 [INFO] [handle_client:341] Connection closed for client ('166.0.244.78', 58320)
+2025-10-14 07:06:31,778 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 07:06:31,849 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 07:06:31,850 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 07:06:31,851 [ERROR] [start:263] Failed to start server: Port 9091 is already in use. Error: [Errno 98] error while attempting to bind on address ('0.0.0.0', 9091): address already in use
+2025-10-14 07:06:31,852 [ERROR] [main:738] Server startup failed: Port 9091 is already in use. Please stop the other application or change the port number.
+2025-10-14 07:07:04,317 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 07:07:04,372 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 07:07:04,372 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 07:07:04,374 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 07:07:04,374 [INFO] [process_queue:466] Queue processor started
+2025-10-14 07:07:49,343 [INFO] [main:734] Server shutting down...
+2025-10-14 07:21:27,374 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 07:21:27,433 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 07:21:27,434 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 07:21:27,434 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 07:21:27,435 [INFO] [process_queue:466] Queue processor started
+2025-10-14 07:22:51,595 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 52824)
+2025-10-14 07:22:51,596 [INFO] [handle_client:320] [RECEIVED] b&&z144,862771075346091,000,53,99512F,241223082237,A,10.039096,76.378766,6,3.9,0,340,40,3422,405|862|003D|0011EB31,26,00BF,00,00,04B1|019F|0000|0000,1,B3\r\n
+2025-10-14 07:23:22,827 [INFO] [main:734] Server shutting down...
+2025-10-14 07:23:24,784 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 07:23:24,840 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 07:23:24,840 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 07:23:24,841 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 07:23:24,841 [INFO] [process_queue:466] Queue processor started
+2025-10-14 07:23:37,978 [INFO] [handle_client:310] Client connected: ('166.0.244.78', 37134)
+2025-10-14 07:23:37,978 [INFO] [handle_client:320] [RECEIVED] b&&z144,862771075346091,000,53,99512F,241223082237,A,10.039096,76.378766,6,3.9,0,340,40,3422,405|862|003D|0011EB31,26,00BF,00,00,04B1|019F|0000|0000,1,B3\r\n
+2025-10-14 07:24:38,030 [WARNING] [_read_client_data:351] Read timeout for client ('166.0.244.78', 37134)
+2025-10-14 07:24:38,031 [INFO] [handle_client:341] Connection closed for client ('166.0.244.78', 37134)
+2025-10-14 07:25:34,651 [INFO] [main:734] Server shutting down...
+2025-10-14 07:25:40,255 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 07:25:40,315 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 07:25:40,315 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 07:25:40,317 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 07:25:40,317 [INFO] [process_queue:466] Queue processor started
+2025-10-14 07:31:40,368 [INFO] [handle_client:310] Client connected: ('127.0.0.1', 58638)
+2025-10-14 07:31:40,370 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073140,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,94
+2025-10-14 07:31:40,379 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:40,420 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:43,367 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073143,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,97
+2025-10-14 07:31:43,368 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:43,370 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:44,369 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073144,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,98
+2025-10-14 07:31:44,369 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:44,372 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:45,370 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,000,,,251014073145,A,12.9716,77.5946,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,E0
+2025-10-14 07:31:46,371 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073146,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9A
+2025-10-14 07:31:46,372 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:46,374 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:46,873 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073146,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9A
+2025-10-14 07:31:46,874 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:46,876 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:47,374 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073147,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9B
+2025-10-14 07:31:47,375 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:47,377 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:47,875 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073147,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9B
+2025-10-14 07:31:47,875 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:47,878 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:48,376 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014073148,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9C
+2025-10-14 07:31:48,377 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:31:48,379 [WARNING] [_get_or_fetch_rfid_info:515] RFID 2412230822 not found or inactive for date 2025-10-14
+2025-10-14 07:31:48,877 [INFO] [_read_client_data:355] Client ('127.0.0.1', 58638) disconnected
+2025-10-14 07:31:48,878 [INFO] [handle_client:341] Connection closed for client ('127.0.0.1', 58638)
+2025-10-14 07:45:42,797 [INFO] [handle_client:310] Client connected: ('127.0.0.1', 48652)
+2025-10-14 07:45:42,798 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074542,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9B
+2025-10-14 07:45:42,799 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:42,826 [INFO] [save_rfid_data:599] ✓ Attendance recorded in 26.42ms - StudentID=1, Date=2025-10-14, Time=13:15:42
+2025-10-14 07:45:45,799 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074545,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9E
+2025-10-14 07:45:45,800 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:45,814 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:46,801 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074546,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9F
+2025-10-14 07:45:46,801 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:46,804 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:47,802 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,000,,,251014074547,A,12.9716,77.5946,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,E7
+2025-10-14 07:45:48,804 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074548,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,A1
+2025-10-14 07:45:48,804 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:48,808 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:49,305 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074549,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,A2
+2025-10-14 07:45:49,306 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:49,308 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:49,806 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074549,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,A2
+2025-10-14 07:45:49,807 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:49,809 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:50,307 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074550,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9A
+2025-10-14 07:45:50,307 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:50,310 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:50,808 [INFO] [handle_client:320] [RECEIVED] &&e136,868683050126244,053,8FC7B8A6,,251014074550,A,10.099475,76.317346,16,1.0,0,101,27,126,404|19|DBA1|0735C815,22,001E,00,00,04F2|019C|0000|0000,1,9A
+2025-10-14 07:45:50,809 [INFO] [parse_packet:435] RFID swipe detected - Status: 053, RFID (hex): 8FC7B8A6, RFID (decimal): 2412230822
+2025-10-14 07:45:50,812 [ERROR] [save_rfid_data:609] Unexpected error processing attendance: combine() argument 2 must be datetime.time, not datetime.datetime
+Traceback (most recent call last):
+  File "StudentStaffAttendanceSocket.py", line 585, in save_rfid_data
+    self._process_student_attendance_fast(
+  File "StudentStaffAttendanceSocket.py", line 647, in _process_student_attendance_fast
+    last_datetime = datetime.combine(datetime.today().date(), last_swipe_time)
+TypeError: combine() argument 2 must be datetime.time, not datetime.datetime
+2025-10-14 07:45:51,309 [INFO] [_read_client_data:355] Client ('127.0.0.1', 48652) disconnected
+2025-10-14 07:45:51,310 [INFO] [handle_client:341] Connection closed for client ('127.0.0.1', 48652)
+2025-10-14 08:13:43,684 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 08:13:43,738 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 08:13:43,738 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 08:13:43,739 [ERROR] [start:263] Failed to start server: Port 9091 is already in use. Error: [Errno 98] error while attempting to bind on address ('0.0.0.0', 9091): address already in use
+2025-10-14 08:13:43,739 [ERROR] [main:738] Server startup failed: Port 9091 is already in use. Please stop the other application or change the port number.
+2025-10-14 08:14:48,303 [INFO] [_initialize_connection_pool:134] Initializing connection pool with 5 connections...
+2025-10-14 08:14:48,370 [INFO] [_initialize_connection_pool:144] Connection pool initialized
+2025-10-14 08:14:48,371 [INFO] [main:730] Starting RFID Attendance Socket Service...
+2025-10-14 08:14:48,372 [INFO] [start:242] Server listening on 0.0.0.0:9091
+2025-10-14 08:14:48,372 [INFO] [process_queue:466] Queue processor started
+2025-10-14 08:28:29,942 [INFO] [handle_client:310] Client connected: ('205.210.31.223', 61922)
+2025-10-14 08:28:29,944 [INFO] [handle_client:320] [RECEIVED] GET / HTTP/1.1
+Host: 166.0.244.78:9091
+User-Agent: Hello from Palo Alto Networks, find out more about our scans in https://docs-cortex.paloaltonetworks.com/r/1/Cortex-Xpanse/Scanning-activity
+Accept-Encoding: gzip
+2025-10-14 08:28:29,945 [WARNING] [parse_packet:407] Packet has insufficient parts: 2, expected at least 6. Parts: ['GET / HTTP/1.1\r\nHost: 166.0.244.78:9091\r\nUser-Agent: Hello from Palo Alto Networks', ' find out more about our scans in https://docs-cortex.paloaltonetworks.com/r/1/Cortex-Xpanse/Scanning-activity\r\nAccept-Encoding: gzip']

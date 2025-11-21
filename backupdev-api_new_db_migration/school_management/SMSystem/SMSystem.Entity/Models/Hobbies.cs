@@ -1,0 +1,16 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace SMSystem.Entity.Models
+{
+    public class Hobbies
+    {
+        [Key]
+        public int Id { get; set; }
+        public string? Hobbie { get; set; }
+
+        [ForeignKey("Student")]
+        public int StudentId { get; set; }
+        public Student? Student { get; set; }
+    }
+}

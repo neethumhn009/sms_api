@@ -1,0 +1,494 @@
+pipeline {
+    agent any
+    
+    options {
+        timeout(time: 25, unit: 'MINUTES')
+        retry(1)
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+    
+    environment {
+        DEPLOY_PATH = '/var/www/dev-api/school_management'
+        BUILD_OUTPUT = '/var/www/builds/sms/build'
+        BACKUP_PATH = '/var/www/backups/sms-api'
+        SERVICE_NAME = 'dev.service'
+        API_PORT = '5056'
+        INTERNAL_IP = '166.0.244.78'
+        EXTERNAL_URL = 'https://devapi.edship.in'
+        GIT_BRANCH = 'Development'
+    }
+    
+    stages {
+        stage('Pre-Deployment Health Check') {
+            steps {
+                script {
+                    echo "=========================================="
+                    echo "  Pre-Deployment Validation"
+                    echo "=========================================="
+                    sh '''
+                        echo "Checking current service status..."
+                        if sudo systemctl is-active ${SERVICE_NAME} > /dev/null 2>&1; then
+                            echo "[OK] Service is running"
+                        else
+                            echo "[WARNING] Service is not running"
+                        fi
+                        echo ""
+                        
+                        echo "Checking API accessibility..."
+                        if curl -sf http://${INTERNAL_IP}:${API_PORT}/swagger/index.html > /dev/null 2>&1; then
+                            echo "[OK] API endpoint is accessible"
+                        else
+                            echo "[WARNING] API endpoint not accessible"
+                        fi
+                        echo ""
+                        
+                        echo "Checking disk space..."
+                        df -h ${DEPLOY_PATH} | tail -1
+                        DISK_USAGE=$(df -h ${DEPLOY_PATH} | tail -1 | awk '{print $5}' | sed 's/%//')
+                        if [ "$DISK_USAGE" -gt 90 ]; then
+                            echo "[WARNING] Disk usage is high: ${DISK_USAGE}%"
+                        else
+                            echo "[OK] Disk space is adequate"
+                        fi
+                        echo ""
+                        
+                        echo "[COMPLETE] Pre-deployment validation completed"
+                    '''
+                }
+            }
+        }
+        
+        stage('Fix Permissions - Pre Build') {
+            steps {
+                script {
+                    echo "Configuring jenkins user permissions..."
+                    sh '''
+                        sudo chown -R jenkins:jenkins ${DEPLOY_PATH}
+                        sudo chmod -R 755 ${DEPLOY_PATH}
+                        echo "[OK] Permissions configured successfully"
+                    '''
+                }
+            }
+        }
+        
+        stage('Create Backup') {
+            steps {
+                script {
+                    echo "Creating application backup..."
+                    sh '''
+                        TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+                        BACKUP_DIR="${BACKUP_PATH}/sms-api-backup-${TIMESTAMP}"
+                        
+                        sudo mkdir -p ${BACKUP_DIR}
+                        sudo chown -R jenkins:jenkins ${BACKUP_DIR}
+                        
+                        if [ -d "${BUILD_OUTPUT}" ] && [ "$(ls -A ${BUILD_OUTPUT})" ]; then
+                            echo "Backing up existing build..."
+                            sudo cp -r ${BUILD_OUTPUT} ${BACKUP_DIR}/
+                            
+                            cat > ${BACKUP_DIR}/backup_manifest.txt << EOF
+Backup created: $(date)
+Build version: ${BUILD_NUMBER}
+Git branch: ${GIT_BRANCH}
+Source: ${BUILD_OUTPUT}
+EOF
+                            
+                            echo "[OK] Backup created: ${BACKUP_DIR}"
+                            
+                            cd ${BACKUP_PATH}
+                            BACKUP_COUNT=$(ls -1d sms-api-backup-* 2>/dev/null | wc -l)
+                            if [ "$BACKUP_COUNT" -gt 5 ]; then
+                                ls -1td sms-api-backup-* | tail -n +6 | xargs -r sudo rm -rf
+                                echo "[OK] Cleaned old backups, retained last 5"
+                            fi
+                        else
+                            echo "[WARNING] No existing build found to backup"
+                        fi
+                    '''
+                }
+            }
+        }
+        
+        stage('Stop Service') {
+            steps {
+                script {
+                    echo "Stopping application service..."
+                    sh '''
+                        if sudo systemctl is-active --quiet ${SERVICE_NAME}; then
+                            echo "Stopping ${SERVICE_NAME}..."
+                            sudo systemctl stop ${SERVICE_NAME}
+                            sleep 3
+                            echo "[OK] Service stopped"
+                        else
+                            echo "[WARNING] Service was not running"
+                        fi
+                        
+                        PID=$(sudo lsof -t -i:${API_PORT} 2>/dev/null | grep -v apache || true)
+                        if [ -n "$PID" ]; then
+                            echo "Force killing process on port ${API_PORT}: $PID"
+                            sudo kill -9 $PID
+                            sleep 2
+                            echo "[OK] Port cleared"
+                        fi
+                    '''
+                }
+            }
+        }
+        
+        stage('Git Operations') {
+            steps {
+                script {
+                    echo "=========================================="
+                    echo "  Pulling latest code from ${GIT_BRANCH}"
+                    echo "=========================================="
+                    sh '''
+                        cd ${DEPLOY_PATH}
+                        
+                        git fetch origin ${GIT_BRANCH}
+                        
+                        if ! git diff-index --quiet HEAD --; then
+                            echo "[WARNING] Stashing local changes..."
+                            git stash push -m "Jenkins build stash $(date +%Y%m%d_%H%M%S)" || true
+                        fi
+                        
+                        git checkout ${GIT_BRANCH}
+                        git pull origin ${GIT_BRANCH}
+                        
+                        COMMIT_HASH=$(git rev-parse --short HEAD)
+                        COMMIT_MSG=$(git log -1 --pretty=%B)
+                        COMMIT_AUTHOR=$(git log -1 --pretty=%an)
+                        
+                        echo ""
+                        echo "[COMPLETE] Git Operations Completed"
+                        echo "  Commit:  ${COMMIT_HASH}"
+                        echo "  Author:  ${COMMIT_AUTHOR}"
+                        echo "  Message: ${COMMIT_MSG}"
+                    '''
+                }
+            }
+        }
+        
+        stage('Build Application') {
+            steps {
+                script {
+                    echo "Building SMSystem API..."
+                    sh '''
+                        cd ${DEPLOY_PATH}/SMSystem/SMSystem
+                        
+                        echo "Removing build artifacts..."
+                        rm -rf bin obj
+                        
+                        echo "Removing corrupted NuGet cache..."
+                        rm -rf /home/jenkins/.local/share/NuGet/http-cache
+                        rm -rf /home/jenkins/.nuget/packages
+                        rm -rf /tmp/NuGetScratchjenkins
+                        
+                        echo "Creating fresh cache directories..."
+                        mkdir -p /home/jenkins/.local/share/NuGet/http-cache
+                        mkdir -p /home/jenkins/.nuget/packages
+                        
+                        echo "Restoring packages with clean cache..."
+                        dotnet restore --force --verbosity minimal
+                        
+                        echo "Building application..."
+                        dotnet build --configuration Release --verbosity minimal
+                        
+                        echo "[OK] Build completed successfully"
+                    '''
+                }
+            }
+        }
+        
+        stage('Pre-Publish Cleanup') {
+            steps {
+                script {
+                    echo "Cleaning build directory before publish..."
+                    sh '''
+                        sudo systemctl stop ${SERVICE_NAME} || true
+                        sleep 5
+                        
+                        sudo rm -rf ${BUILD_OUTPUT}/*
+                        sudo mkdir -p ${BUILD_OUTPUT}
+                        sudo chown -R jenkins:jenkins ${BUILD_OUTPUT}
+                        sudo chmod -R 755 ${BUILD_OUTPUT}
+                        
+                        echo "[OK] Build directory cleaned and ready"
+                    '''
+                }
+            }
+        }
+        
+        stage('Publish Application') {
+            steps {
+                script {
+                    echo "Publishing application to build directory..."
+                    sh '''
+                        cd ${DEPLOY_PATH}/SMSystem/SMSystem
+                        
+                        dotnet publish -c Release -o ${BUILD_OUTPUT} --no-build
+                        
+                        if [ -f "${BUILD_OUTPUT}/SMSystem.dll" ]; then
+                            echo "[OK] Application published to ${BUILD_OUTPUT}"
+                        else
+                            echo "[ERROR] Main DLL not found after publish"
+                            exit 1
+                        fi
+                    '''
+                }
+            }
+        }
+        
+        stage('Fix Permissions - Post Deploy') {
+            steps {
+                script {
+                    echo "Setting production permissions..."
+                    sh '''
+                        sudo chown -R root:root ${BUILD_OUTPUT}
+                        sudo chmod -R 755 ${BUILD_OUTPUT}
+                        echo "[OK] Production permissions applied"
+                    '''
+                }
+            }
+        }
+        
+        stage('Database Migration') {
+            steps {
+                script {
+                    echo "Checking for database migrations..."
+                    sh '''
+                        cd ${DEPLOY_PATH}/SMSystem/SMSystem
+                        
+                        if dotnet ef migrations list > /dev/null 2>&1; then
+                            echo "Applying pending database migrations..."
+                            dotnet ef database update || echo "[WARNING] No pending migrations or migration failed"
+                        else
+                            echo "[WARNING] EF Core tools not available, skipping migrations"
+                        fi
+                    '''
+                }
+            }
+        }
+        
+        stage('Start Service') {
+            steps {
+                script {
+                    echo "Starting application service..."
+                    sh '''
+                        sudo systemctl start ${SERVICE_NAME}
+                        sleep 5
+                        
+                        if sudo systemctl is-active --quiet ${SERVICE_NAME}; then
+                            echo "[OK] Service started successfully"
+                            sudo systemctl status ${SERVICE_NAME} --no-pager | head -10
+                        else
+                            echo "[ERROR] Service failed to start"
+                            sudo journalctl -u ${SERVICE_NAME} -n 50 --no-pager
+                            exit 1
+                        fi
+                    '''
+                }
+            }
+        }
+        
+        stage('Health Check') {
+            steps {
+                script {
+                    echo "Performing application health checks..."
+                    sh '''
+                        echo "Waiting for application initialization and seeding..."
+                        sleep 30
+                        
+                        echo "Checking port availability..."
+                        MAX_PORT_ATTEMPTS=3
+                        PORT_ATTEMPT=1
+                        PORT_LISTENING=false
+                        
+                        while [ $PORT_ATTEMPT -le $MAX_PORT_ATTEMPTS ]; do
+                            echo "Port check attempt $PORT_ATTEMPT of $MAX_PORT_ATTEMPTS..."
+                            
+                            if sudo netstat -tlnp | grep :${API_PORT} > /dev/null 2>&1; then
+                                echo "[OK] Port ${API_PORT} is listening"
+                                PORT_LISTENING=true
+                                break
+                            else
+                                echo "[WARNING] Port not yet listening, waiting 5 seconds..."
+                                sleep 5
+                                PORT_ATTEMPT=$((PORT_ATTEMPT + 1))
+                            fi
+                        done
+                        
+                        if [ "$PORT_LISTENING" = false ]; then
+                            echo "[ERROR] Port ${API_PORT} is not listening"
+                            sudo journalctl -u ${SERVICE_NAME} -n 50 --no-pager
+                            exit 1
+                        fi
+                        
+                        echo "Testing Swagger endpoint..."
+                        MAX_ATTEMPTS=5
+                        ATTEMPT=1
+                        SUCCESS=false
+                        
+                        while [ $ATTEMPT -le $MAX_ATTEMPTS ]; do
+                            echo "Health check attempt $ATTEMPT of $MAX_ATTEMPTS..."
+                            
+                            RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:${API_PORT}/swagger/index.html 2>/dev/null || echo "000")
+                            
+                            if [ "$RESPONSE" = "200" ]; then
+                                echo "[OK] Swagger UI is accessible (HTTP 200)"
+                                SUCCESS=true
+                                break
+                            elif [ "$RESPONSE" = "301" ] || [ "$RESPONSE" = "302" ]; then
+                                echo "[OK] Application is running (HTTP $RESPONSE)"
+                                SUCCESS=true
+                                break
+                            fi
+                            
+                            echo "[WARNING] Swagger check returned HTTP $RESPONSE, waiting..."
+                            ATTEMPT=$((ATTEMPT + 1))
+                            
+                            if [ $ATTEMPT -le $MAX_ATTEMPTS ]; then
+                                sleep 10
+                            fi
+                        done
+                        
+                        if [ "$SUCCESS" = false ]; then
+                            echo "[ERROR] Health check failed after $MAX_ATTEMPTS attempts"
+                            sudo journalctl -u ${SERVICE_NAME} -n 100 --no-pager | tail -50
+                            exit 1
+                        fi
+                        
+                        echo "[COMPLETE] Health checks passed successfully"
+                    '''
+                }
+            }
+        }
+        
+        stage('External Access Verification') {
+            steps {
+                script {
+                    echo "Verifying external API access..."
+                    sh '''
+                        echo "Testing external endpoint: ${EXTERNAL_URL}"
+                        
+                        EXTERNAL_RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" ${EXTERNAL_URL}/swagger/index.html 2>/dev/null || echo "000")
+                        
+                        if [ "$EXTERNAL_RESPONSE" = "200" ]; then
+                            echo "[OK] External endpoint is accessible (HTTP 200)"
+                        else
+                            echo "[WARNING] External endpoint returned HTTP $EXTERNAL_RESPONSE"
+                        fi
+                        
+                        echo "[COMPLETE] External verification completed"
+                    '''
+                }
+            }
+        }
+    }
+    
+    post {
+        success {
+            script {
+                echo ""
+                echo "=========================================================================="
+                echo "                      DEPLOYMENT SUCCESSFUL"
+                echo "=========================================================================="
+                sh '''
+                    echo ""
+                    echo "  API Internal:  http://${INTERNAL_IP}:${API_PORT}"
+                    echo "  API External:  ${EXTERNAL_URL}"
+                    echo "  Swagger:       ${EXTERNAL_URL}/swagger/index.html"
+                    echo "  Service:       ${SERVICE_NAME}"
+                    echo "  Build Output:  ${BUILD_OUTPUT}"
+                    echo ""
+                '''
+                echo "=========================================================================="
+            }
+        }
+        
+        failure {
+            script {
+                echo ""
+                echo "=========================================================================="
+                echo "                DEPLOYMENT FAILED - INITIATING ROLLBACK"
+                echo "=========================================================================="
+                echo ""
+                
+                sh '''
+                    echo "Attempting automatic rollback..."
+                    
+                    LATEST_BACKUP=$(sudo find ${BACKUP_PATH} -maxdepth 1 -name 'sms-api-backup-*' -type d | sort -r | head -1)
+                    
+                    if [ -n "$LATEST_BACKUP" ] && [ -d "$LATEST_BACKUP/build" ]; then
+                        echo "Rolling back to: $(basename $LATEST_BACKUP)"
+                        
+                        sudo systemctl stop ${SERVICE_NAME}
+                        sleep 5
+                        
+                        PID=$(sudo lsof -t -i:${API_PORT} 2>/dev/null | grep -v apache || true)
+                        if [ -n "$PID" ]; then
+                            sudo kill -9 $PID
+                        fi
+                        
+                        sudo rm -rf ${BUILD_OUTPUT}
+                        sudo mkdir -p ${BUILD_OUTPUT}
+                        sudo cp -r "$LATEST_BACKUP"/build/* ${BUILD_OUTPUT}/
+                        sudo chown -R root:root ${BUILD_OUTPUT}
+                        sudo chmod -R 755 ${BUILD_OUTPUT}
+                        
+                        sudo systemctl start ${SERVICE_NAME}
+                        sleep 10
+                        
+                        if sudo systemctl is-active --quiet ${SERVICE_NAME}; then
+                            echo "[OK] Rollback completed successfully"
+                            sudo systemctl status ${SERVICE_NAME} --no-pager | head -10
+                        else
+                            echo "[ERROR] Rollback failed"
+                        fi
+                    else
+                        echo "[ERROR] No valid backup available for rollback"
+                    fi
+                '''
+                
+                echo ""
+                echo "=========================================================================="
+                echo "                    TROUBLESHOOTING INFORMATION"
+                echo "=========================================================================="
+                sh '''
+                    echo ""
+                    echo "  Check logs:       sudo journalctl -u ${SERVICE_NAME} -n 100"
+                    echo "  Service status:   sudo systemctl status ${SERVICE_NAME}"
+                    echo "  Check port:       sudo netstat -tlnp | grep ${API_PORT}"
+                    echo "  Backups location: ${BACKUP_PATH}"
+                    echo ""
+                '''
+                echo "=========================================================================="
+            }
+        }
+        
+        always {
+            script {
+                echo ""
+                echo "=========================================================================="
+                echo "                         DEPLOYMENT SUMMARY"
+                echo "=========================================================================="
+                echo ""
+                sh '''
+                    echo "  Completed:    $(date '+%Y-%m-%d %H:%M:%S')"
+                    echo "  Build:        #${BUILD_NUMBER}"
+                    echo ""
+                    
+                    echo "  Service Status:"
+                    sudo systemctl status ${SERVICE_NAME} --no-pager | head -3
+                    echo ""
+                    
+                    echo "  System Resources:"
+                    df -h ${DEPLOY_PATH} | tail -1 | awk '{print "  Disk:    " $3 " used / " $2 " total (" $5 ")"}'
+                    free -h | grep Mem | awk '{print "  Memory:  " $3 " used / " $2 " total"}'
+                '''
+                echo ""
+                echo "=========================================================================="
+            }
+        }
+    }
+}
